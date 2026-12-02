@@ -1,27 +1,20 @@
 class Solution {
 public:
     void sortColors(vector<int>& nums) {
-        
-        vector <int> f(3);
-
-        for(auto num:nums){
-            f[num]++;
+        unordered_map<int,int> mp;
+        for(auto n: nums){
+            mp[n]+=1;
         }
 
-
-        for(int i=0;i<nums.size();i++){
-            if(f[0]>0){
-                nums[i]=0;
-                f[0]--;
-            }
-            else if(f[1]>0){
-                nums[i]=1;
-                f[1]--;
-
-            }
-            else{
-                    nums[i]=2;
-                f[2]--;
+        for(auto &n:nums){
+            if(mp[0]>0){
+                n=0;
+                mp[0]--;
+            }else if(mp[1]>0){
+                n=1;
+                mp[1]--;
+            }else{
+                n=2;
             }
         }
     }
