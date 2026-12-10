@@ -13,8 +13,8 @@ class Solution(object):
             if num1 in map:
                 map[num2]=map[num1]
                 del map[num1]
-
-        for key,val in map.items():
-            nums[val]=key
+            nums[map[num2]]=num2
+        # for key,val in map.items():
+        #     nums[val]=key
 
         return nums
