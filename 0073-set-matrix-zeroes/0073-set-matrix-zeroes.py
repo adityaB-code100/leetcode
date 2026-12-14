@@ -1,25 +1,24 @@
+
 class Solution:
-    def setZeroes(self, matrix: List[List[int]]) -> None:
-        """
-        Do not return anything, modify matrix in-place instead.
-        """
-        m=len(matrix)
-        n=len(matrix[0])
-        zr=set()
-        zc=set()
+    def setZeroes(self, matrix: list[list[int]]) -> None:
+        m = len(matrix)
+        n = len(matrix[0])
+
+        iset = set()
+        jset = set()
 
         for i in range(m):
             for j in range(n):
-                if matrix[i][j]==0:
-                    zr.add(i)
-                    zc.add(j)
+                if matrix[i][j] == 0:
+                    iset.add(i)
+                    jset.add(j)
 
-        for i in range(m):
+        # Make rows zero
+        for i in iset:
             for j in range(n):
-                if i in zr or j in zc:
-                     matrix[i][j]=0
-                   
+                matrix[i][j] = 0
 
-                    
-
-        return matrix
+        # Make columns zero
+        for i in jset:
+            for j in range(m):
+                matrix[j][i] = 0
